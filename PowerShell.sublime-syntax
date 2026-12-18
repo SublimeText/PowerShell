@@ -1079,61 +1079,54 @@ contexts:
     - include: double-quoted-string-placeholders
 
   single-quoted-heredoc-strings:
-    - match: \@{{single_quote}}(?=$)
-      scope: punctuation.definition.string.begin.powershell
-      push:
-        - inside-single-quoted-heredoc-string
-        - inside-single-quoted-heredoc-string.syntax
-
-  inside-single-quoted-heredoc-string.syntax:
-    - meta_include_prototype: false
-    - match: (?={{csharp_indicator}})
-      set: scope:source.cs.embedded.powershell
-      with_prototype:
-        - match: (?={{no_indent}}{{single_quote}}@)
-          pop: 1
-        - match: '{{single_quote}}{2}'
-          scope: constant.character.escape.powershell
-    - include: else-pop
-
-  inside-single-quoted-heredoc-string:
-    - meta_include_prototype: false
-    - meta_scope: meta.string.powershell string.quoted.single.heredoc.powershell
-    - match: '{{no_indent}}({{single_quote}}@)'
-      captures:
+    - match: \@{{single_quote}}$
+      scope: meta.string.powershell string.quoted.single.heredoc.powershell punctuation.definition.string.begin.powershell
+      embed: single-quoted-heredoc-string-syntax
+      embed_scope: meta.string.powershell
+      escape: '{{no_indent}}({{single_quote}}@)'
+      escape_captures:
+        0: meta.string.powershell string.quoted.single.heredoc.powershell
         1: punctuation.definition.string.end.powershell
-      pop: 1
+
+  single-quoted-heredoc-string-syntax:
+    - meta_include_prototype: false
+    - meta_content_scope: string.quoted.single.heredoc.powershell
+    - match: (?={{csharp_indicator}})
+      set: scope:source.cs.embedded.powershell.heredoc.single-quoted
+    - match: (?=\S)
+      set: inside-plain-single-quoted-heredoc-string
+
+  inside-plain-single-quoted-heredoc-string:
+    - meta_include_prototype: false
+    - meta_content_scope: string.quoted.single.heredoc.powershell
     - match: '{{single_quote}}{2}'
       scope: constant.character.escape.powershell
     - include: single-quoted-string-placeholders
 
   double-quoted-heredoc-strings:
-    - match: \@{{double_quote}}(?=$)
-      scope: punctuation.definition.string.begin.powershell
-      push:
-        - inside-double-quoted-heredoc-string
-        - inside-double-quoted-heredoc-string.syntax
-
-  inside-double-quoted-heredoc-string:
-    - meta_include_prototype: false
-    - meta_scope: meta.string.interpolated.powershell string.quoted.double.heredoc.powershell
-    - match: '{{no_indent}}({{double_quote}}@)'
-      captures:
+    - match: \@{{double_quote}}$
+      scope: meta.string.interpolated.powershell string.quoted.double.heredoc.powershell punctuation.definition.string.begin.powershell
+      embed: double-quoted-heredoc-string-syntax
+      embed_scope: meta.string.interpolated.powershell
+      escape: '{{no_indent}}({{double_quote}}@)'
+      escape_captures:
+        0: meta.string.interpolated.powershell string.quoted.double.heredoc.powershell
         1: punctuation.definition.string.end.powershell
-      pop: 1
+
+  double-quoted-heredoc-string-syntax:
+    - meta_include_prototype: false
+    - meta_content_scope: string.quoted.double.heredoc.powershell
+    - match: (?={{csharp_indicator}})
+      set: scope:source.cs.embedded.powershell.heredoc.double-quoted
+    - match: (?=\S)
+      set: inside-plain-double-quoted-heredoc-string
+
+  inside-plain-double-quoted-heredoc-string:
+    - meta_include_prototype: false
+    - meta_content_scope: string.quoted.double.heredoc.powershell
     - include: escape-sequences
     - include: string-interpolations
     - include: double-quoted-string-placeholders
-
-  inside-double-quoted-heredoc-string.syntax:
-    - meta_include_prototype: false
-    - match: (?={{csharp_indicator}})
-      set: scope:source.cs.embedded.powershell
-      with_prototype:
-        - match: (?={{no_indent}}{{double_quote}}@)
-          pop: 1
-        - include: escape-sequences
-    - include: else-pop
 
   string-interpolations:
     - match: \$\(
@@ -1411,7 +1404,7 @@ contexts:
       pop: 1
 
   pop-before-eol:
-    - match: (?=$)
+    - match: $
       pop: 1
 
   immediately-pop:

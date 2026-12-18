@@ -1,0 +1,13 @@
+%YAML 1.2
+---
+scope: source.cs.embedded.powershell.heredoc.single-quoted
+version: 2
+hidden: true
+
+extends: C# (for PowerShell).sublime-syntax
+
+contexts:
+
+  prototype:
+    - match: '[''‘’‚]{2}'
+      scope: constant.character.escape.powershell

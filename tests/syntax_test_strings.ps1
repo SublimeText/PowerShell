@@ -59,7 +59,7 @@
 
     @'
     using System;
-#^^^^^^^^^^^^^^^^ meta.string.powershell string.quoted.single.heredoc.powershell source.cs
+#^^^^^^^^^^^^^^^^ meta.string.powershell source.cs.embedded - string
 #   ^^^^^ keyword
 #               ^ punctuation.terminator
 '@
@@ -230,7 +230,7 @@
 
     @"
     using System;
-#^^^^^^^^^^^^^^^^ meta.string.interpolated.powershell string.quoted.double.heredoc.powershell source.cs
+#^^^^^^^^^^^^^^^^ meta.string.interpolated.powershell source.cs - string
 #   ^^^^^ keyword
 #               ^ punctuation.terminator
 "@
